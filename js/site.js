@@ -1,6 +1,16 @@
 /* Shared, dependency-free interactions. Public identity is rendered in HTML. */
 (function () {
   'use strict';
+  const language = document.documentElement ? document.documentElement.lang : 'en';
+  const copyMessages = {
+    en: ['Copied: ', 'Copy unavailable. Select and copy the contact shown on the page.', 'Select and copy: '],
+    id: ['Berhasil disalin: ', 'Belum bisa menyalin otomatis. Pilih dan salin kontak yang tertera di halaman.', 'Pilih dan salin: '],
+    ms: ['Berjaya disalin: ', 'Tidak dapat menyalin secara automatik. Pilih dan salin maklumat hubungan pada halaman ini.', 'Pilih dan salin: ']
+  }[language] || ['Copied: ', 'Copy unavailable. Select and copy the contact shown on the page.', 'Select and copy: '];
+  // Real links work without JavaScript. Preserve the current section when switching.
+  document.querySelectorAll('[data-language]').forEach(function (link) {
+    link.addEventListener('click', function () { link.hash = window.location.hash; });
+  });
   const navbar = document.getElementById('dg-navbar');
   const toggle = document.getElementById('dg-mobile-toggle');
   const links = document.getElementById('dg-nav-links');
@@ -49,9 +59,9 @@
       try {
         if (!window.isSecureContext || !navigator.clipboard) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(value);
-        if (status) status.textContent = 'Copied: ' + value;
+        if (status) status.textContent = copyMessages[0] + value;
       } catch {
-        if (status) status.textContent = 'Copy unavailable. Select and copy the contact shown on the page.';
+        if (status) status.textContent = copyMessages[1];
         // Visible feedback also provides a selectable value if the browser denies clipboard permission.
         let fallback = button.closest('article').querySelector('.dg-copy-fallback');
         if (!fallback) {
@@ -59,7 +69,7 @@
           fallback.className = 'dg-copy-fallback';
           button.closest('article').appendChild(fallback);
         }
-        fallback.textContent = 'Select and copy: ' + value;
+        fallback.textContent = copyMessages[2] + value;
       }
     });
   });

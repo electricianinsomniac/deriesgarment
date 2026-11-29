@@ -30,8 +30,9 @@ class Element {
   appendChild(element) { this.fallback = element; }
 }
 
-function setup(clipboard) {
+function setup(clipboard, language = 'en') {
   const document = new Element();
+  document.documentElement = { lang: language };
   const navbar = new Element();
   const toggle = new Element();
   toggle.icon = new Element();
@@ -41,21 +42,23 @@ function setup(clipboard) {
   navbar.children = [toggle, links, link];
   const status = new Element();
   const year = new Element();
+  const languageLink = new Element();
   const button = new Element();
   const article = new Element();
   button.closest = () => article;
   button.dataset = { copy: 'deries.garment@gmail.com' };
   const ids = { 'dg-navbar': navbar, 'dg-mobile-toggle': toggle, 'dg-nav-links': links, 'copy-status': status };
   document.getElementById = id => ids[id];
-  document.querySelectorAll = selector => selector === '[data-copy]' ? [button] : selector === '[data-current-year]' ? [year] : [];
+  document.querySelectorAll = selector => selector === '[data-copy]' ? [button] : selector === '[data-current-year]' ? [year] : selector === '[data-language]' ? [languageLink] : [];
   document.createElement = () => new Element();
   const media = new Element();
   const window = new Element();
   window.isSecureContext = true;
   window.scrollY = 0;
+  window.location = { hash: '#fraud-prevention' };
   window.matchMedia = () => media;
   vm.runInNewContext(fs.readFileSync('js/site.js', 'utf8'), { document, window, navigator: { clipboard }, Date });
-  return { document, navbar, toggle, links, link, status, year, button, article, media };
+  return { document, navbar, toggle, links, link, status, year, button, article, media, languageLink };
 }
 
 test('mobile navigation opens, closes with Escape and restores keyboard focus', async () => {
@@ -98,5 +101,26 @@ test('denied or missing clipboard provides selectable contact without claiming s
     const original = ui.article.fallback;
     await ui.button.fire('click');
     assert.equal(ui.article.fallback, original);
+  }
+});
+
+test('language switch preserves the current section', async () => {
+  const ui = setup();
+  await ui.languageLink.fire('click');
+  assert.equal(ui.languageLink.hash, '#fraud-prevention');
+});
+
+test('clipboard success and failure use the page language', async () => {
+  for (const [language, success, failure] of [
+    ['id', 'Berhasil disalin:', 'Belum bisa menyalin otomatis.'],
+    ['ms', 'Berjaya disalin:', 'Tidak dapat menyalin secara automatik.']
+  ]) {
+    const copied = setup({ writeText: async () => {} }, language);
+    await copied.button.fire('click');
+    assert.ok(copied.status.textContent.startsWith(success));
+    const denied = setup(undefined, language);
+    await denied.button.fire('click');
+    assert.ok(denied.status.textContent.startsWith(failure));
+    assert.equal(denied.article.fallback.textContent, 'Pilih dan salin: deries.garment@gmail.com');
   }
 });

@@ -6,10 +6,13 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 from string import Template
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from localization import localize_pages
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; "
        "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
@@ -109,7 +112,7 @@ def render_pages(company):
     home = re.sub(r'https://wa\.me/[^"\s<]+', lambda _: values['official_whatsapp'], home)
     home = re.sub(r'[A-Za-z0-9._+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', lambda _: values['official_email'], home)
     pages['index.html'] = home
-    return pages
+    return localize_pages(pages, company)
 
 
 def main():

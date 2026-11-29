@@ -23,6 +23,12 @@ Optional browser QA uses `node tools/browser-check.mjs` while the built site is 
 
 Edit `config/company.json` for public company settings; edit `templates/` for Trust Center content and shared navigation/footer. `index.html` remains the editable homepage; its marked navigation/footer/security blocks are regenerated. Run `--render-only` after changes and commit the generated HTML with its sources. Do not put private data in this repository or config.
 
+## Website languages
+
+English remains at `/`, Indonesian at `/id/`, and Malaysian Malay at `/ms/`. Every page has a language switch that opens the equivalent page; JavaScript also preserves the current section. Navigation stays within the selected language. Localized copy is rendered in HTML, and language links work without JavaScript.
+
+Edit reviewed copy in `config/translations.json`: each row contains the English source, Indonesian copy, and Malaysian Malay copy. Indonesian uses *mukena*; Malaysian Malay uses *telekung* and Malaysian vocabulary. Keep company identities, dates, capabilities, and verification limitations consistent. `tools/localization.py` generates localized pages, accessibility text, metadata, and email subjects. Do not edit generated files under `id/` or `ms/` directly. After editing English copy or public company text, add matching translations and run the checks; the coverage test flags missing copy. Clipboard feedback lives in `js/site.js`.
+
 ## Production artifact (local only)
 
 ```powershell

@@ -52,7 +52,7 @@ class SiteTests(unittest.TestCase):
         for path, html in self.pages.items():
             page = Page(html)
             self.assertEqual(page.h1, 1, path)
-            self.assertEqual(page.lang, 'en')
+            self.assertEqual(page.lang, path.split('/')[0] if path.startswith(('id/', 'ms/')) else 'en')
             self.assertEqual(len(page.ids), len(set(page.ids)), path)
             self.assertIn('main', page.ids)
             self.assertFalse(page.inline_handlers)

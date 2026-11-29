@@ -48,6 +48,8 @@ async function navigate(path) {
   await evaluate('document.fonts.ready.then(() => true)');
 }
 async function screenshot(file) {
+  // Let existing AOS entrance transitions finish before judging the rendered copy.
+  await new Promise(resolve => setTimeout(resolve, 1400));
   const shot = await call('Page.captureScreenshot', { format: 'png' });
   await writeFile('.preview/' + file, Buffer.from(shot.data, 'base64'));
 }
@@ -57,7 +59,8 @@ try {
   await call('Runtime.enable');
   await call('Log.enable');
   await mkdir('.preview', { recursive: true });
-  for (const path of ['/', '/verify/', '/verify/document/']) {
+  for (const prefix of ['', '/id', '/ms']) {
+  for (const path of ['/', '/verify/', '/verify/document/', '/404.html'].map(path => prefix + path)) {
     for (const width of [1440, 1024, 768, 390, 320]) {
       await call('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 500 });
       await navigate(path);
@@ -66,6 +69,7 @@ try {
       if (width >= 992) {
         assert.equal(await evaluate('getComputedStyle(document.querySelector(".dg-nav-links")).display'), 'flex');
         assert.equal(await evaluate('document.querySelector(".dg-nav-links").getBoundingClientRect().right <= innerWidth'), true);
+        assert.equal(await evaluate('document.querySelector(".dg-nav-links").getBoundingClientRect().left >= document.querySelector(".dg-nav-back").getBoundingClientRect().right'), true, `${path} navigation overlaps the brand at ${width}`);
       } else {
         assert.equal(await evaluate('getComputedStyle(document.querySelector(".dg-mobile-toggle")).display'), 'block');
         await evaluate('document.querySelector(".dg-mobile-toggle").click()');
@@ -76,9 +80,24 @@ try {
         assert.equal(await evaluate('document.activeElement.id'), 'dg-mobile-toggle');
       }
       if (path === '/verify/' && [1440, 390].includes(width)) await screenshot(`trust-${width}.png`);
+      if (['/id/', '/ms/'].includes(path) && [1440, 390].includes(width)) await screenshot(`home-${prefix.slice(1)}-${width}.png`);
+      assert.equal(await evaluate('document.querySelectorAll("[data-language]").length'), 3);
+      assert.equal(await evaluate('document.documentElement.lang'), prefix.slice(1) || 'en');
+      assert.equal(await evaluate('Array.from(document.images).every(image => !image.complete || image.naturalWidth > 0)'), true, `${path} broken image`);
       console.log(`PASS ${path} at ${width}px: layout and navigation`);
     }
   }
+  }
+  await navigate('/id/verify/');
+  await evaluate('location.hash = "fraud-prevention"');
+  await evaluate('document.querySelector("[data-language=ms]").click()');
+  for (let i = 0; i < 50; i++) {
+    if (await evaluate('location.pathname === "/ms/verify/" && document.readyState === "complete"')) break;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  assert.equal(await evaluate('location.pathname + location.hash'), '/ms/verify/#fraud-prevention');
+  assert.equal(await evaluate('document.documentElement.lang'), 'ms');
+  console.log('PASS language switch preserves the equivalent page and section');
   await navigate('/verify/');
   await call('Page.bringToFront');
   await call('Browser.grantPermissions', { origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] });
@@ -100,6 +119,13 @@ try {
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".dg-nav-links")).display'), 'flex');
   assert.equal(await evaluate('document.querySelector("#identity").textContent.includes("PT Deries Garment Nusantara")'), true);
   console.log('PASS no-JavaScript mobile navigation and company identity');
+  for (const prefix of ['/id', '/ms']) {
+    await navigate(prefix + '/verify/');
+    assert.equal(await evaluate('document.querySelectorAll("[data-language]").length'), 3);
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".dg-nav-links")).display'), 'flex');
+    assert.equal(await evaluate('document.querySelector("h1").textContent'), prefix === '/id' ? 'Pusat Verifikasi Deries' : 'Pusat Pengesahan Deries');
+  }
+  console.log('PASS localized content and language links without JavaScript');
   await call('Emulation.setScriptExecutionDisabled', { value: false });
   assert.deepEqual(errors, [], 'Browser runtime/CSP errors');
   console.log('PASS no browser runtime exceptions or CSP errors');

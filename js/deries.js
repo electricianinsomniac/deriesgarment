@@ -76,7 +76,7 @@
           var target = document.querySelector(this.hash);
           if (target) {
             e.preventDefault();
-            var offset = 80; // navbar height
+            var offset = 124; // navbar and language switch, with breathing room
             var targetPos = target.getBoundingClientRect().top + window.pageYOffset - offset;
             var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             window.scrollTo({ top: targetPos, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
