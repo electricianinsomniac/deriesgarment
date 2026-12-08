@@ -57,6 +57,7 @@
     }
 
     document.querySelectorAll('.dg-gallery-slider').forEach(function(gallery) {
+      const carousel = bootstrap.Carousel.getOrCreateInstance(gallery, { interval: false, ride: false });
       let visible = false;
       const videos = gallery.querySelectorAll('video');
       function syncPlayback() {
@@ -81,7 +82,7 @@
       videos.forEach(function(video) {
         video.addEventListener('ended', function() {
           if (visible && video.closest('.carousel-item').classList.contains('active')) {
-            bootstrap.Carousel.getOrCreateInstance(gallery).next();
+            carousel.next();
           }
         });
       });
