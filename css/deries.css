@@ -571,8 +571,8 @@ body.deries-page .dg-section-alt {
 }
 
 .dg-comfort-frame {
-  aspect-ratio: 4 / 5;
-  max-width: 460px;
+  aspect-ratio: 3 / 2;
+  max-width: 600px;
   margin-inline: auto;
 }
 
@@ -948,14 +948,7 @@ body.deries-page #footer .credits a {
     max-height: 520px;
   }
 
-  .dg-comfort-frame {
-    aspect-ratio: 5 / 4;
-    max-height: 440px;
-  }
-
-  /* Size-guide images carry text, so keep them uncropped at 4:5 */
-  .dg-hero-frame.dg-slider,
-  .dg-comfort-frame {
+  .dg-hero-frame.dg-slider {
     aspect-ratio: 4 / 5;
     max-height: none;
     max-width: 440px;
