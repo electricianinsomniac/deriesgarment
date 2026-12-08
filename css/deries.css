@@ -273,6 +273,25 @@ body.deries-page #main {
   box-shadow: var(--dg-shadow);
 }
 
+.dg-product-media {
+  position: relative;
+}
+
+.dg-hero-frame::after,
+.dg-comfort-frame::after,
+.dg-product-media::after {
+  content: "Deriesgarment.com";
+  position: absolute;
+  top: 2.5%;
+  right: 2.5%;
+  padding: 0.25em 0.55em;
+  border-radius: 0.35em;
+  background: rgb(20 18 16 / 65%);
+  color: white;
+  font: 600 clamp(10px, 1vw, 15px)/1.25 Arial, sans-serif;
+  pointer-events: none;
+}
+
 .dg-hero-frame {
   aspect-ratio: 4 / 5;
   max-height: 620px;
