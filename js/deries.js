@@ -56,18 +56,36 @@
       start();
     }
 
-    const embroideryVideo = document.querySelector('.dg-video-banner video');
-    const videoFrame = embroideryVideo ? embroideryVideo.closest('.dg-video-banner') : null;
-    if (embroideryVideo && videoFrame) {
-      const markVideoMissing = function() {
-        videoFrame.classList.add('is-missing');
-      };
-      embroideryVideo.addEventListener('error', markVideoMissing);
-      embroideryVideo.querySelectorAll('source').forEach(function(source) {
-        source.addEventListener('error', markVideoMissing);
+    document.querySelectorAll('.dg-gallery-slider').forEach(function(gallery) {
+      let visible = false;
+      const videos = gallery.querySelectorAll('video');
+      function syncPlayback() {
+        videos.forEach(function(video) {
+          if (visible && !document.hidden && video.closest('.carousel-item').classList.contains('active')) {
+            video.muted = true;
+            video.play().catch(function() { /* Native controls allow manual playback. */ });
+          } else {
+            video.pause();
+          }
+        });
+      }
+      gallery.addEventListener('slide.bs.carousel', function() {
+        videos.forEach(function(video) { video.pause(); });
       });
-      if (embroideryVideo.error) markVideoMissing();
-    }
+      gallery.addEventListener('slid.bs.carousel', syncPlayback);
+      document.addEventListener('visibilitychange', syncPlayback);
+      new IntersectionObserver(function(entries) {
+        visible = entries[0].isIntersecting;
+        syncPlayback();
+      }).observe(gallery);
+      videos.forEach(function(video) {
+        video.addEventListener('ended', function() {
+          if (visible && video.closest('.carousel-item').classList.contains('active')) {
+            bootstrap.Carousel.getOrCreateInstance(gallery).next();
+          }
+        });
+      });
+    });
 
     // Smooth scroll for section links, with room for the fixed navbar
     document.querySelectorAll('.dg-nav-links a[href^="#"]').forEach(function(el) {

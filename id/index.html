@@ -214,13 +214,14 @@
 
         <div class="dg-section-title">
           <h2>Detail Jahitan Wajah</h2>
+          <h3 class="dg-card-heading">Dari dahi hingga dagu</h3>
           <p>Tampak depan dan samping memperlihatkan kerutan kain di sekeliling bukaan wajah mukena.</p>
         </div>
 
-        <div class="dg-detail-gallery">
-
-          <div data-aos="fade-up" data-aos-delay="100">
-            <div class="dg-product-card">
+        <div id="face-gallery" class="carousel slide dg-gallery-slider" data-bs-interval="false" data-bs-ride="carousel">
+          <div class="carousel-inner">
+              <div class="carousel-item active">
+<div class="dg-product-card">
               <figure class="dg-product-media">
                 <img src="/img/Telekung/telekung-depan.webp" width="1122" height="1402" alt="Atasan mukena putih tampak depan" class="dg-product-img" loading="lazy" decoding="async">
               </figure>
@@ -229,10 +230,9 @@
                 <p>Dari depan, kerutan kain terlihat mengikuti lengkung dahi.</p>
               </div>
             </div>
-          </div>
-
-          <div data-aos="fade-up" data-aos-delay="200">
-            <div class="dg-product-card">
+              </div>
+              <div class="carousel-item">
+<div class="dg-product-card">
               <figure class="dg-product-media">
                 <img src="/img/Telekung/telekung-45.webp" width="1122" height="1402" alt="Atasan mukena putih tampak serong" class="dg-product-img" loading="lazy" decoding="async">
               </figure>
@@ -241,11 +241,10 @@
                 <p>Dari sudut samping, terlihat kerutan kain dari dahi hingga ke pelipis.</p>
               </div>
             </div>
-          </div>
-
-          <div data-aos="fade-up" data-aos-delay="300">
-            <div class="dg-product-card">
-              <video class="dg-face-video" controls playsinline preload="metadata" width="1080" height="1920" aria-label="Video detail bukaan wajah mukena">
+              </div>
+              <div class="carousel-item">
+<div class="dg-product-card">
+              <video controls muted playsinline preload="metadata" class="dg-face-video" width="1080" height="1920" aria-label="Video detail bukaan wajah mukena">
                 <source src="/img/Telekung/Vids.mp4" type="video/mp4">
                 Browser Anda belum mendukung pemutaran video ini.
               </video>
@@ -253,6 +252,11 @@
                 <h3 class="dg-card-heading">Video detail bukaan wajah mukena</h3>
               </div>
             </div>
+              </div>
+          </div>
+          <div class="dg-gallery-controls">
+            <button class="dg-gallery-button" type="button" data-bs-target="#face-gallery" data-bs-slide="prev" aria-label="Slide sebelumnya"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button class="dg-gallery-button" type="button" data-bs-target="#face-gallery" data-bs-slide="next" aria-label="Slide berikutnya"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           </div>
         </div>
 
@@ -265,20 +269,26 @@
             <p class="dg-comfort-lead">Kami memadukan ketelitian bordir komputer dengan keterampilan perajin Tasikmalaya, di bawah pengawasan kualitas keluarga kami.</p>
             <p class="dg-video-desc">Teknik bordir, detail akhir, dan pemeriksaan kualitas mengikuti desain serta spesifikasi yang disepakati. Diskusikan pengaturan produksi koleksi Anda bersama tim kami.</p>
           </div>
-          <div data-aos="fade-right" data-aos-delay="100">
-            <figure class="dg-video-banner dg-production-frame">
-              <video autoplay loop muted playsinline preload="auto" aria-label="Mesin bordir komputer sedang mengerjakan mukena di Tasikmalaya">
+          <div id="production-gallery" class="carousel slide dg-gallery-slider" data-bs-interval="false" data-bs-ride="carousel">
+          <div class="carousel-inner">
+              <div class="carousel-item active">
+<video controls muted playsinline preload="metadata" aria-label="Mesin bordir komputer sedang mengerjakan mukena di Tasikmalaya">
                 <source src="/img/Telekung/Telekung-process.mp4" type="video/mp4">
                 Browser Anda belum mendukung pemutaran video ini.
               </video>
-            </figure>
-          </div>
-          <div data-aos="fade-up">
-            <video class="dg-process-video" controls playsinline preload="metadata" width="720" height="1280" aria-label="Video kedua proses produksi mukena">
+              </div>
+              <div class="carousel-item">
+<video controls muted playsinline preload="metadata" class="dg-process-video" width="720" height="1280" aria-label="Video kedua proses produksi mukena">
               <source src="/img/Telekung/Telekung-process-2.mp4" type="video/mp4">
               Browser Anda belum mendukung pemutaran video ini.
             </video>
+              </div>
           </div>
+          <div class="dg-gallery-controls">
+            <button class="dg-gallery-button" type="button" data-bs-target="#production-gallery" data-bs-slide="prev" aria-label="Slide sebelumnya"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button class="dg-gallery-button" type="button" data-bs-target="#production-gallery" data-bs-slide="next" aria-label="Slide berikutnya"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
         </div>
 
       </div>

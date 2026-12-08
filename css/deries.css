@@ -771,78 +771,50 @@ body.deries-page .dg-section-alt {
   line-height: 1.6;
 }
 
-.dg-detail-gallery,
-.dg-video-feature {
-  display: grid;
-  gap: clamp(12px, 2vw, 28px);
+.dg-gallery-slider {
+  width: min(100%, 440px);
+  min-width: 0;
   margin-inline: auto;
 }
 
-.dg-detail-gallery {
-  max-width: 1040px;
-  grid-template-columns: 4fr 4fr 2.8125fr;
+.dg-gallery-slider video,
+.dg-gallery-slider .dg-product-media {
+  width: 100%;
+  height: min(58vh, 480px);
+  object-fit: contain;
+  display: block;
+  background: var(--dg-bg-alt);
 }
 
-.dg-detail-gallery > div,
-.dg-video-feature > div {
-  min-width: 0;
+.dg-gallery-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dg-gallery-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--dg-border);
+  background: var(--dg-surface);
+  color: var(--dg-heading);
 }
 
 .dg-video-feature {
-  max-width: 1100px;
-  margin-top: clamp(48px, 7vw, 96px);
-  grid-template-columns: 1.4fr 1fr 1fr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-}
-
-.dg-production-frame {
-  margin: 0;
-}
-
-.dg-production-frame video,
-.dg-process-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  max-height: none;
-  object-fit: contain;
-  background: var(--dg-heading);
-}
-
-.dg-process-video {
-  border-radius: var(--dg-radius);
+  gap: 32px;
+  max-width: 960px;
+  margin: 64px auto 0;
 }
 
 @media (max-width: 767px) {
-  .dg-detail-gallery,
-  .dg-video-feature {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dg-detail-gallery > :last-child,
-  .dg-production-intro {
-    grid-column: 1 / -1;
-  }
-
-  .dg-detail-gallery > :last-child {
-    width: min(100%, 300px);
-    justify-self: center;
-  }
-
-  .dg-detail-gallery .dg-product-body {
-    padding: 14px;
-  }
-}
-
-@media (max-width: 479px) {
   .dg-video-feature {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dg-video-feature > div:not(.dg-production-intro) {
-    width: min(100%, 320px);
-    justify-self: center;
+    gap: 20px;
   }
 }
 

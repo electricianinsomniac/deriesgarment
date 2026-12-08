@@ -214,13 +214,14 @@
 
         <div class="dg-section-title">
           <h2>Face Stitching Details</h2>
+          <h3 class="dg-card-heading">From forehead to chin</h3>
           <p>The front and side views show how the fabric gathers around the face opening.</p>
         </div>
 
-        <div class="dg-detail-gallery">
-
-          <div data-aos="fade-up" data-aos-delay="100">
-            <div class="dg-product-card">
+        <div id="face-gallery" class="carousel slide dg-gallery-slider" data-bs-interval="false" data-bs-ride="carousel">
+          <div class="carousel-inner">
+              <div class="carousel-item active">
+<div class="dg-product-card">
               <figure class="dg-product-media">
                 <img src="img/Telekung/telekung-depan.webp" width="1122" height="1402" alt="White telekung headpiece viewed from the front" class="dg-product-img" loading="lazy" decoding="async">
               </figure>
@@ -229,10 +230,9 @@
                 <p>From the front, the gathers follow the curve above the forehead.</p>
               </div>
             </div>
-          </div>
-
-          <div data-aos="fade-up" data-aos-delay="200">
-            <div class="dg-product-card">
+              </div>
+              <div class="carousel-item">
+<div class="dg-product-card">
               <figure class="dg-product-media">
                 <img src="img/Telekung/telekung-45.webp" width="1122" height="1402" alt="Angled view of the white telekung headpiece" class="dg-product-img" loading="lazy" decoding="async">
               </figure>
@@ -241,11 +241,10 @@
                 <p>The angled view shows how the gathers continue from the forehead toward the temples.</p>
               </div>
             </div>
-          </div>
-
-          <div data-aos="fade-up" data-aos-delay="300">
-            <div class="dg-product-card">
-              <video class="dg-face-video" controls playsinline preload="metadata" width="1080" height="1920" aria-label="Telekung face opening in motion">
+              </div>
+              <div class="carousel-item">
+<div class="dg-product-card">
+              <video controls muted playsinline preload="metadata" class="dg-face-video" width="1080" height="1920" aria-label="Telekung face opening in motion">
                 <source src="img/Telekung/Vids.mp4" type="video/mp4">
                 Your browser does not support the video element.
               </video>
@@ -253,6 +252,11 @@
                 <h3 class="dg-card-heading">Telekung face opening in motion</h3>
               </div>
             </div>
+              </div>
+          </div>
+          <div class="dg-gallery-controls">
+            <button class="dg-gallery-button" type="button" data-bs-target="#face-gallery" data-bs-slide="prev" aria-label="Previous slide"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button class="dg-gallery-button" type="button" data-bs-target="#face-gallery" data-bs-slide="next" aria-label="Next slide"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           </div>
         </div>
 
@@ -265,20 +269,26 @@
             <p class="dg-comfort-lead">Combining precision computer embroidery and traditional Tasikmalaya craftsmanship with thorough family quality control.</p>
             <p class="dg-video-desc">Embroidery techniques, finishing, and inspection requirements depend on the design and agreed specifications. Confirm the production arrangement with our team for your collection.</p>
           </div>
-          <div data-aos="fade-right" data-aos-delay="100">
-            <figure class="dg-video-banner dg-production-frame">
-              <video autoplay loop muted playsinline preload="auto" aria-label="Computer embroidery machine stitching a telekung in Tasikmalaya">
+          <div id="production-gallery" class="carousel slide dg-gallery-slider" data-bs-interval="false" data-bs-ride="carousel">
+          <div class="carousel-inner">
+              <div class="carousel-item active">
+<video controls muted playsinline preload="metadata" aria-label="Computer embroidery machine stitching a telekung in Tasikmalaya">
                 <source src="img/Telekung/Telekung-process.mp4" type="video/mp4">
                 Your browser does not support the video element.
               </video>
-            </figure>
-          </div>
-          <div data-aos="fade-up">
-            <video class="dg-process-video" controls playsinline preload="metadata" width="720" height="1280" aria-label="Second telekung production video">
+              </div>
+              <div class="carousel-item">
+<video controls muted playsinline preload="metadata" class="dg-process-video" width="720" height="1280" aria-label="Second telekung production video">
               <source src="img/Telekung/Telekung-process-2.mp4" type="video/mp4">
               Your browser does not support the video element.
             </video>
+              </div>
           </div>
+          <div class="dg-gallery-controls">
+            <button class="dg-gallery-button" type="button" data-bs-target="#production-gallery" data-bs-slide="prev" aria-label="Previous slide"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button class="dg-gallery-button" type="button" data-bs-target="#production-gallery" data-bs-slide="next" aria-label="Next slide"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
         </div>
 
       </div>
